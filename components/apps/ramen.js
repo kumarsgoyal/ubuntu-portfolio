@@ -6,9 +6,8 @@ export class RamenDashboard extends Component {
     this.state = {
       activeTab: 'overview',
     };
-  }
 
-  drPolicies = [
+    this.drPolicies = [
     {
       name: 'dr-policy-prod',
       schedulingInterval: '5m',
@@ -23,9 +22,9 @@ export class RamenDashboard extends Component {
       clusters: ['cluster-north', 'cluster-south'],
       status: 'Validated',
     },
-  ];
+    ];
 
-  protectedApps = [
+    this.protectedApps = [
     {
       name: 'busybox-sample',
       namespace: 'busybox-sample',
@@ -53,9 +52,9 @@ export class RamenDashboard extends Component {
       status: 'FailingOver',
       action: 'Failover',
     },
-  ];
+    ];
 
-  replicationStatus = [
+    this.replicationStatus = [
     {
       volumeGroup: 'busybox-sample-vrg',
       namespace: 'busybox-sample',
@@ -83,9 +82,9 @@ export class RamenDashboard extends Component {
       lastSyncTime: '1m ago',
       lastSyncDuration: '8s',
     },
-  ];
+    ];
 
-  clusterStatus = [
+    this.clusterStatus = [
     {
       name: 'cluster-east',
       role: 'Hub',
@@ -110,9 +109,9 @@ export class RamenDashboard extends Component {
       nodes: 3,
       version: 'v1.27.0',
     },
-  ];
+    ];
 
-  recentOperations = [
+    this.recentOperations = [
     {
       timestamp: '2024-04-23 14:32:15',
       app: 'webapp-frontend',
@@ -140,7 +139,8 @@ export class RamenDashboard extends Component {
       status: 'Completed',
       duration: '1m 12s',
     },
-  ];
+    ];
+  }
 
   renderOverview = () => {
     return (

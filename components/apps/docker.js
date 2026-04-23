@@ -6,9 +6,8 @@ export class DockerDesktop extends Component {
     this.state = {
       activeTab: 'containers',
     };
-  }
 
-  containers = [
+    this.containers = [
     {
       id: 'a1b2c3d4e5f6',
       name: 'ramen-hub-operator',
@@ -59,9 +58,9 @@ export class DockerDesktop extends Component {
       cpu: '0%',
       memory: '0 MB',
     },
-  ];
+    ];
 
-  images = [
+    this.images = [
     {
       repository: 'quay.io/ramendr/ramen-operator',
       tag: 'latest',
@@ -97,7 +96,8 @@ export class DockerDesktop extends Component {
       size: '312 MB',
       created: '1 week ago',
     },
-  ];
+    ];
+  }
 
   renderContainers = () => {
     return (

@@ -9,7 +9,6 @@ export class KubectlTerminal extends Component {
     this.current_context = "cluster-east";
     this.prev_commands = [];
     this.commands_index = -1;
-
     this.state = {
       terminal: [],
     };
