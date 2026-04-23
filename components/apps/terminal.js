@@ -184,7 +184,28 @@ export class Terminal extends Component {
 
     switch (main) {
       case "help":
-        result = `Available Commands:<br>[ about, skills, projects, k8s, dr, experience, ls, cd, pwd, clear, exit ]`;
+        result = `
+          <div class="space-y-2">
+            <div class="font-bold text-white">Available Commands:</div>
+            <div class="ml-4">
+              <div class="text-ubt-blue">→ about     <span class="text-gray-400">- Learn about me</span></div>
+              <div class="text-ubt-blue">→ skills    <span class="text-gray-400">- View my technical skills</span></div>
+              <div class="text-ubt-blue">→ projects  <span class="text-gray-400">- See my projects</span></div>
+              <div class="text-ubt-blue">→ experience <span class="text-gray-400">- View work experience</span></div>
+              <div class="text-ubt-blue">→ k8s       <span class="text-gray-400">- Kubernetes expertise</span></div>
+              <div class="text-ubt-blue">→ dr        <span class="text-gray-400">- Disaster Recovery info</span></div>
+              <div class="text-ubt-blue">→ contact   <span class="text-gray-400">- Get contact information</span></div>
+              <div class="text-ubt-blue">→ social    <span class="text-gray-400">- Social media links</span></div>
+              <div class="text-ubt-blue">→ whoami    <span class="text-gray-400">- Display user info</span></div>
+              <div class="text-ubt-blue">→ date      <span class="text-gray-400">- Show current date/time</span></div>
+              <div class="text-ubt-blue">→ banner    <span class="text-gray-400">- Display ASCII banner</span></div>
+              <div class="text-ubt-blue">→ ls        <span class="text-gray-400">- List directory contents</span></div>
+              <div class="text-ubt-blue">→ pwd       <span class="text-gray-400">- Print working directory</span></div>
+              <div class="text-ubt-blue">→ clear     <span class="text-gray-400">- Clear the terminal</span></div>
+              <div class="text-ubt-blue">→ exit      <span class="text-gray-400">- Close terminal window</span></div>
+            </div>
+          </div>
+        `;
         break;
 
       case "about":
@@ -340,8 +361,66 @@ export class Terminal extends Component {
         `;
         break;
 
+      case "contact":
+        result = `
+          <div class="space-y-2">
+            <div class="font-bold text-white mt-2">Contact Information</div>
+            <div class="ml-4 text-ubt-blue">→ Email: sahil.kumar@example.com</div>
+            <div class="ml-4 text-ubt-blue">→ GitHub: github.com/kumarsgoyal</div>
+            <div class="ml-4 text-ubt-blue">→ LinkedIn: linkedin.com/in/kumarsgoyal</div>
+            <div class="mt-2 text-gray-300 text-sm">Feel free to reach out!</div>
+          </div>
+        `;
+        break;
+
+      case "social":
+        result = `
+          <div class="space-y-2">
+            <div class="font-bold text-white mt-2">Social Links</div>
+            <div class="ml-4 text-ubt-blue">→ GitHub: <a href="https://github.com/kumarsgoyal" target="_blank" class="underline">github.com/kumarsgoyal</a></div>
+            <div class="ml-4 text-ubt-blue">→ LinkedIn: <a href="https://linkedin.com/in/kumarsgoyal" target="_blank" class="underline">linkedin.com/in/kumarsgoyal</a></div>
+            <div class="ml-4 text-ubt-blue">→ Twitter: <a href="https://twitter.com/kumarsgoyal" target="_blank" class="underline">@kumarsgoyal</a></div>
+          </div>
+        `;
+        break;
+
+      case "whoami":
+        result = `
+          <div class="text-ubt-green">
+            kumarsgoyal - Backend & Cloud-Native Engineer<br/>
+            <span class="text-gray-300">Building resilient systems with Kubernetes & Go</span>
+          </div>
+        `;
+        break;
+
+      case "date":
+        const now = new Date();
+        result = `<div class="text-white">${now.toString()}</div>`;
+        break;
+
+      case "banner":
+        result = `
+          <div class="text-ubt-green font-mono whitespace-pre">
+   ____        _     _ _   _  __
+  / ___|  __ _| |__ (_) | | |/ /   _ _ __ ___   __ _ _ __
+  \\___ \\ / _\` | '_ \\| | | | ' / | | | '_ \` _ \\ / _\` | '__|
+   ___) | (_| | | | | | | | . \\ |_| | | | | | | (_| | |
+  |____/ \\__,_|_| |_|_|_| |_|\\_\\__,_|_| |_| |_|\\__,_|_|
+
+          </div>
+          <div class="text-ubt-blue mt-2">
+            Welcome to my interactive portfolio! Type <b>help</b> to explore.
+          </div>
+        `;
+        break;
+
+      case "echo":
+        const echoText = command.substring(5).trim();
+        result = `<div class="text-white">${echoText || ''}</div>`;
+        break;
+
       default:
-        result = `Command '${main}' not found. Type 'help'.`;
+        result = `<div class="text-red-400">Command '${main}' not found.</div><div class="text-gray-300">Type <b>help</b> to see available commands.</div>`;
     }
 
     document.getElementById(`row-result-${rowId}`).innerHTML = result;

@@ -14,7 +14,7 @@ export default class Clock extends Component {
     componentDidMount() {
         this.update_time = setInterval(() => {
             this.setState({ current_time: new Date() });
-        }, 10 * 1000);
+        }, 1000);
     }
 
     componentWillUnmount() {

@@ -1,0 +1,51 @@
+{
+  "name": "Sahil Kumar - Portfolio",
+  "short_name": "SK Portfolio",
+  "description": "Sahil Kumar's Portfolio Website featuring an Ubuntu 20.04 themed interface",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#E95420",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/logos/kumarsgoyal.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logos/kumarsgoyal.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["portfolio", "developer", "personal"],
+  "shortcuts": [
+    {
+      "name": "About Me",
+      "short_name": "About",
+      "description": "Learn more about Sahil Kumar",
+      "url": "/?app=about-kumarsgoyal",
+      "icons": [
+        {
+          "src": "/themes/kumarsgoyal/system/user-home.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "short_name": "Projects",
+      "description": "View my projects",
+      "url": "/?app=vscode",
+      "icons": [
+        {
+          "src": "/themes/kumarsgoyal/apps/vscode.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

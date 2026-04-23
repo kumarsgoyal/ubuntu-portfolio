@@ -1,13 +1,89 @@
-import displaySpotify from "./components/apps/spotify";
-import displayVsCode from "./components/apps/vscode";
-import { displayTerminal } from "./components/apps/terminal";
-import { displaySettings } from "./components/apps/settings";
-import { displayChrome } from "./components/apps/chrome";
-import { displayTrash } from "./components/apps/trash";
-import { displayGedit } from "./components/apps/gedit";
-import { displayAboutKumarsgoyal } from "./components/apps/kumarsgoyal";
-import { displayTerminalCalc } from "./components/apps/calc";
-import { displayGithub } from "./components/apps/github";
+import dynamic from "next/dynamic";
+
+// Lazy load app components for better performance
+const displaySpotify = dynamic(() => import("./components/apps/spotify"), {
+  ssr: false,
+});
+const displayVsCode = dynamic(() => import("./components/apps/vscode"), {
+  ssr: false,
+});
+const displayTerminal = dynamic(
+  () =>
+    import("./components/apps/terminal").then((mod) => ({
+      default: mod.displayTerminal,
+    })),
+  { ssr: false }
+);
+const displaySettings = dynamic(
+  () =>
+    import("./components/apps/settings").then((mod) => ({
+      default: mod.displaySettings,
+    })),
+  { ssr: false }
+);
+const displayChrome = dynamic(
+  () =>
+    import("./components/apps/chrome").then((mod) => ({
+      default: mod.displayChrome,
+    })),
+  { ssr: false }
+);
+const displayTrash = dynamic(
+  () =>
+    import("./components/apps/trash").then((mod) => ({
+      default: mod.displayTrash,
+    })),
+  { ssr: false }
+);
+const displayGedit = dynamic(
+  () =>
+    import("./components/apps/gedit").then((mod) => ({
+      default: mod.displayGedit,
+    })),
+  { ssr: false }
+);
+const displayAboutKumarsgoyal = dynamic(
+  () =>
+    import("./components/apps/kumarsgoyal").then((mod) => ({
+      default: mod.displayAboutKumarsgoyal,
+    })),
+  { ssr: false }
+);
+const displayTerminalCalc = dynamic(
+  () =>
+    import("./components/apps/calc").then((mod) => ({
+      default: mod.displayTerminalCalc,
+    })),
+  { ssr: false }
+);
+const displayGithub = dynamic(
+  () =>
+    import("./components/apps/github").then((mod) => ({
+      default: mod.displayGithub,
+    })),
+  { ssr: false }
+);
+const displayDocker = dynamic(
+  () =>
+    import("./components/apps/docker").then((mod) => ({
+      default: mod.displayDocker,
+    })),
+  { ssr: false }
+);
+const displayRamen = dynamic(
+  () =>
+    import("./components/apps/ramen").then((mod) => ({
+      default: mod.displayRamen,
+    })),
+  { ssr: false }
+);
+const displayKubectl = dynamic(
+  () =>
+    import("./components/apps/kubectl").then((mod) => ({
+      default: mod.displayKubectl,
+    })),
+  { ssr: false }
+);
 
 const apps = [
   {
@@ -63,6 +139,33 @@ const apps = [
     favourite: true,
     desktop_shortcut: false,
     screen: displayTerminal,
+  },
+  {
+    id: "docker",
+    title: "Docker Desktop",
+    icon: "./themes/kumarsgoyal/apps/docker.png",
+    disabled: false,
+    favourite: true,
+    desktop_shortcut: true,
+    screen: displayDocker,
+  },
+  {
+    id: "ramen",
+    title: "Ramen DR Dashboard",
+    icon: "./themes/kumarsgoyal/apps/ramen.png",
+    disabled: false,
+    favourite: true,
+    desktop_shortcut: true,
+    screen: displayRamen,
+  },
+  {
+    id: "kubectl",
+    title: "Kubectl Terminal",
+    icon: "./themes/kumarsgoyal/apps/kubernetes.png",
+    disabled: false,
+    favourite: true,
+    desktop_shortcut: false,
+    screen: displayKubectl,
   },
   {
     id: "spotify",

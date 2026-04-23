@@ -45,11 +45,13 @@ export class Desktop extends Component {
     this.fetchAppsData();
     this.setContextListeners();
     this.setEventListeners();
+    this.setKeyboardShortcuts();
     this.checkForNewFolders();
   }
 
   componentWillUnmount() {
     this.removeContextListeners();
+    this.removeKeyboardShortcuts();
   }
 
   checkForNewFolders = () => {
@@ -77,6 +79,90 @@ export class Desktop extends Component {
     document.getElementById("open-settings").addEventListener("click", () => {
       this.openApp("settings");
     });
+  };
+
+  handleKeyboardShortcut = (e) => {
+    // Super key (Meta/Windows key) combinations
+    if (e.metaKey || e.key === 'Meta') {
+      e.preventDefault();
+      this.showAllApps();
+      return;
+    }
+
+    // Alt + Tab (switch between windows)
+    if (e.altKey && e.key === 'Tab') {
+      e.preventDefault();
+      this.switchToNextWindow();
+      return;
+    }
+
+    // Alt + F4 (close current window)
+    if (e.altKey && e.key === 'F4') {
+      e.preventDefault();
+      this.closeCurrentFocusedWindow();
+      return;
+    }
+
+    // Ctrl + Alt + T (open terminal)
+    if (e.ctrlKey && e.altKey && e.key === 't') {
+      e.preventDefault();
+      this.openApp('terminal');
+      return;
+    }
+
+    // Ctrl + Alt + L (lock screen)
+    if (e.ctrlKey && e.altKey && e.key === 'l') {
+      e.preventDefault();
+      if (this.props.lockScreen) this.props.lockScreen();
+      return;
+    }
+
+    // Escape (close context menu or all apps view)
+    if (e.key === 'Escape') {
+      if (this.state.allAppsView) {
+        this.setState({ allAppsView: false });
+      } else {
+        this.hideAllContextMenu();
+      }
+      return;
+    }
+  };
+
+  switchToNextWindow = () => {
+    if (this.app_stack.length === 0) return;
+
+    const currentFocusedId = Object.keys(this.state.focused_windows).find(
+      key => this.state.focused_windows[key] === true
+    );
+
+    let nextIndex = 0;
+    if (currentFocusedId) {
+      const currentIndex = this.app_stack.indexOf(currentFocusedId);
+      nextIndex = (currentIndex + 1) % this.app_stack.length;
+    }
+
+    const nextAppId = this.app_stack[nextIndex];
+    if (nextAppId && !this.state.minimized_windows[nextAppId]) {
+      this.focus(nextAppId);
+    }
+  };
+
+  closeCurrentFocusedWindow = () => {
+    const currentFocusedId = Object.keys(this.state.focused_windows).find(
+      key => this.state.focused_windows[key] === true
+    );
+
+    if (currentFocusedId && !this.state.closed_windows[currentFocusedId]) {
+      this.closeApp(currentFocusedId);
+    }
+  };
+
+  setKeyboardShortcuts = () => {
+    window.addEventListener('keydown', this.handleKeyboardShortcut);
+  };
+
+  removeKeyboardShortcuts = () => {
+    window.removeEventListener('keydown', this.handleKeyboardShortcut);
   };
 
   setContextListeners = () => {
